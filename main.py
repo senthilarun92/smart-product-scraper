@@ -1,4 +1,8 @@
-﻿from collectors.books_scraper import scrape_books
+import subprocess
+import sys
+from pathlib import Path
+
+from collectors.books_scraper import scrape_books
 from collectors.api_collector import scrape_api_data
 from collectors.selenium_scraper import scrape_with_selenium
 
@@ -16,6 +20,7 @@ from config.logger import setup_logger
 
 
 logger = setup_logger()
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 
 def run_main_scraper():
@@ -53,15 +58,50 @@ def run_main_scraper():
             logger.info("PostgreSQL connection closed")
 
 
+def run_scrapy_scraper():
+    try:
+        print("\nRunning Scrapy spider...")
+        print("Scraping books from all available pages...")
+
+        spider_path = PROJECT_ROOT / "scrapy_spiders" / "books_spider.py"
+        output_path = PROJECT_ROOT / "exports" / "scrapy_books.json"
+
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "scrapy",
+                "runspider",
+                str(spider_path),
+                "-O",
+                str(output_path),
+            ],
+            check=True,
+            cwd=PROJECT_ROOT,
+        )
+
+        print("\nScrapy scraping completed successfully!")
+        print("JSON file saved at:", output_path)
+
+    except subprocess.CalledProcessError:
+        logger.exception("Scrapy workflow failed")
+        print("\nScrapy workflow failed. Check the terminal output.")
+
+    except Exception:
+        logger.exception("Scrapy execution error")
+        print("\nUnable to run Scrapy. Check logs/app.log")
+
+
 def main():
     print("\n===== WEB DATA INTELLIGENCE =====")
     print("1. Requests + BeautifulSoup + PostgreSQL")
     print("2. API + JSON + CSV/Excel")
     print("3. Selenium + XPath + CSV/Excel")
     print("4. NumPy Price Analysis")
-    print("5. Exit")
+    print("5. Scrapy + JSON Export")
+    print("6. Exit")
 
-    choice = input("\nEnter your choice (1-5): ").strip()
+    choice = input("\nEnter your choice (1-6): ").strip()
 
     try:
         if choice == "1":
@@ -79,10 +119,13 @@ def main():
             analyze_book_prices(books)
 
         elif choice == "5":
+            run_scrapy_scraper()
+
+        elif choice == "6":
             print("Application closed.")
 
         else:
-            print("Invalid choice. Select 1 to 5.")
+            print("Invalid choice. Select 1 to 6.")
 
     except Exception:
         logger.exception("Application execution failed")

@@ -6,3 +6,16 @@ logs/*.log
 
 exports/*.csv
 exports/*.xlsx
+
+# Generated JSON exports
+exports/*.json
+
+# Local backup files
+*_backup.py
+*_before_*.py
+main_backup.py
+main_before_*.py
+requirements_before_*.txt
+
+# Temporary files
+requirements_utf8.txt
