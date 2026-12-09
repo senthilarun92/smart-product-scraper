@@ -1,43 +1,70 @@
-﻿# Smart Product Scraper
+# Smart Product Scraper – Web Data Intelligence
 
-A Python-based web scraping application that collects product information from Books to Scrape, cleans and processes the extracted data, exports it into CSV and Excel files, and stores it in a PostgreSQL database.
+A modular Python-based web scraping and data processing application that integrates multiple data collection techniques, REST APIs, browser automation, data cleaning, numerical analysis, and PostgreSQL database operations.
 
-## Features
+This project demonstrates practical implementation of Requests, BeautifulSoup, Selenium, Scrapy, Pandas, NumPy, XPath, JSON, CSV, Excel, and PostgreSQL through a menu-driven Python application.
 
-- Scrapes 1,000 book records from Books to Scrape.
-- Automatically handles website pagination.
-- Extracts book name, price, rating, availability, and product URL.
-- Uses Requests and BeautifulSoup for web scraping.
-- Cleans and validates data using Pandas.
-- Removes duplicate product URLs.
-- Exports processed data into CSV and Excel formats.
-- Stores scraped records in PostgreSQL.
-- Implements URL-based UPSERT operations to prevent duplicate records.
-- Uses modular Python architecture.
-- Maintains application logs for monitoring and debugging.
-- Stores database credentials securely using environment variables.
+**Author:** M. Senthil Arun
 
-## Technologies Used
+**GitHub:** [senthilarun92](https://github.com/senthilarun92)
+
+**Project Repository:** [Smart Product Scraper](https://github.com/senthilarun92/smart-product-scraper)
+
+---
+
+## 1. Project Overview
+
+Web Data Intelligence is a Python-based data collection and processing application developed to demonstrate real-world web scraping and data engineering workflows.
+
+The application collects book information from Books to Scrape, retrieves structured information from REST APIs, automates browser-based extraction, performs numerical analysis, and stores product information in PostgreSQL.
+
+It provides six menu-driven operations, allowing users to execute different data collection and processing workflows independently.
+
+## 2. Key Features
+
+- **Web Scraping:** Extracts product information using Requests and BeautifulSoup.
+- **Pagination Handling:** Automatically navigates through 50 pages of book listings.
+- **Data Cleaning:** Uses Pandas to clean, validate, and remove duplicate records.
+- **Database Integration:** Stores structured book information in PostgreSQL.
+- **UPSERT Operations:** Inserts new records and updates existing records using product URLs.
+- **REST API Integration:** Retrieves 100 records from JSONPlaceholder.
+- **JSON Processing:** Parses and processes API responses.
+- **Browser Automation:** Uses Selenium with headless Chrome.
+- **CSS Selectors and XPath:** Extracts information using browser element locators.
+- **Numerical Analysis:** Uses NumPy to calculate descriptive statistics.
+- **Scrapy Crawling:** Implements a dedicated Scrapy spider with automatic pagination.
+- **Multiple Export Formats:** Generates CSV, Excel, and JSON files.
+- **Logging and Error Handling:** Records application execution details and failures.
+
+## 3. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
-| Requests | Sending HTTP requests |
-| BeautifulSoup | HTML parsing and data extraction |
+| Python | Core programming language |
+| Requests | HTTP requests |
+| BeautifulSoup | HTML parsing and extraction |
+| Selenium | Browser automation |
+| Scrapy | Web crawling framework |
+| CSS Selectors | HTML element selection |
+| XPath | Element navigation and extraction |
 | Pandas | Data cleaning and processing |
-| PostgreSQL | Database storage |
-| pg8000 | PostgreSQL database connection |
-| openpyxl | Excel file export |
-| python-dotenv | Loading environment variables |
+| NumPy | Numerical analysis |
+| PostgreSQL | Relational database |
+| pg8000 | PostgreSQL connectivity |
+| Psycopg | PostgreSQL Python driver dependency |
+| OpenPyXL | Excel file generation |
+| JSON | Structured data exchange |
+| python-dotenv | Environment variable management |
 | Git | Version control |
 | GitHub | Source code hosting |
 
-## Project Architecture
+## 4. Project Architecture
 
 ```text
 WebData_Intelligence/
 │
 ├── collectors/
+│   ├── __init__.py
 │   ├── books_scraper.py
 │   ├── api_collector.py
 │   └── selenium_scraper.py
@@ -47,77 +74,223 @@ WebData_Intelligence/
 │   └── settings.py
 │
 ├── database/
+│   ├── __init__.py
 │   ├── db_connection.py
 │   ├── db_operations.py
+│   ├── insert_data.py
 │   └── schema.sql
 │
 ├── exports/
-│   └── export_data.py
+│   ├── export_data.py
+│   ├── api_export.py
+│   └── selenium_export.py
 │
 ├── processing/
-│   └── data_cleaner.py
+│   ├── __init__.py
+│   ├── data_cleaner.py
+│   ├── api_cleaner.py
+│   ├── numpy_analysis.py
+│   └── xpath_practice.py
+│
+├── scrapy_spiders/
+│   └── books_spider.py
 │
 ├── logs/
 │
 ├── main.py
 ├── requirements.txt
+├── requirements_wsl.txt
 ├── .env
 ├── .gitignore
 └── README.md
 ```
 
-## Project Workflow
+## 5. Application Menu
 
-1. **Data Collection:** Requests sends HTTP requests to Books to Scrape.
-2. **HTML Parsing:** BeautifulSoup parses the HTML content.
-3. **Data Extraction:** Product name, price, rating, availability, and URL are extracted.
-4. **Pagination:** The scraper navigates through all available pages automatically.
-5. **Data Cleaning:** Pandas removes duplicate URLs, handles missing values, and standardizes data.
-6. **Data Export:** Cleaned data is exported into CSV and Excel files.
-7. **Database Connection:** The application connects to PostgreSQL using credentials stored in environment variables.
-8. **Database Storage:** UPSERT operations insert new products and update existing products based on product URL.
-9. **Logging:** Application execution details and errors are recorded in the log file.
+The application provides six independent operations through a command-line menu.
 
-## Installation and Setup
+| Option | Workflow | Description |
+|---|---|---|
+| 1 | Requests + BeautifulSoup + PostgreSQL | Scrapes, cleans, exports, and stores book data |
+| 2 | API + JSON + CSV/Excel | Retrieves and exports REST API data |
+| 3 | Selenium + XPath + CSV/Excel | Automates browser-based book extraction |
+| 4 | NumPy Price Analysis | Calculates statistical measures of book prices |
+| 5 | Scrapy + JSON Export | Crawls book pages and exports structured JSON |
+| 6 | Exit | Closes the application |
 
-### 1. Clone the Repository
+## 6. Detailed Project Workflows
+
+### 6.1 Requests + BeautifulSoup + PostgreSQL
+
+This workflow collects book information and stores the processed records in PostgreSQL.
+
+**Process:**
+
+1. Sends HTTP requests to Books to Scrape.
+2. Parses HTML using BeautifulSoup.
+3. Extracts book title, price, rating, availability, and product URL.
+4. Navigates through all available pages.
+5. Collects 1,000 book records.
+6. Cleans and validates records using Pandas.
+7. Exports cleaned data into CSV and Excel formats.
+8. Connects to PostgreSQL.
+9. Inserts new records or updates existing records using UPSERT operations.
+
+**Verified result:** 1,000 books scraped and stored in PostgreSQL.
+
+### 6.2 REST API + JSON + CSV/Excel
+
+This workflow demonstrates retrieving and processing structured data from an external REST API.
+
+**Process:**
+
+1. Sends an HTTP request to JSONPlaceholder.
+2. Retrieves the API response.
+3. Parses the response using JSON.
+4. Converts the records into a structured dataset.
+5. Cleans data using Pandas.
+6. Exports the processed records into CSV and Excel files.
+
+**API Endpoint:**
+
+https://jsonplaceholder.typicode.com/posts
+
+**Verified result:** 100 API records retrieved and exported.
+
+### 6.3 Selenium + XPath + CSV/Excel
+
+This workflow demonstrates automated browser-based web scraping.
+
+**Process:**
+
+1. Launches a headless Chrome browser.
+2. Opens the Books to Scrape website.
+3. Locates HTML elements using CSS selectors and XPath.
+4. Extracts product information.
+5. Navigates through all available pages.
+6. Exports the extracted information into CSV and Excel files.
+
+**Verified result:** 1,000 books extracted across 50 pages.
+
+### 6.4 NumPy Price Analysis
+
+This workflow performs numerical analysis on book prices collected using Selenium.
+
+**Metrics calculated:**
+
+- Total number of books
+- Average price
+- Minimum price
+- Maximum price
+- Median price
+- Sum of all prices
+
+**Verified results:**
+
+| Metric | Result |
+|---|---:|
+| Total Books | 1,000 |
+| Average Price | £35.07 |
+| Minimum Price | £10.00 |
+| Maximum Price | £59.99 |
+| Median Price | £35.98 |
+| Total Price | £35,070.35 |
+
+### 6.5 Scrapy Web Crawling + JSON Export
+
+This workflow uses the Scrapy framework to crawl product information across multiple pages.
+
+**Process:**
+
+1. Starts the dedicated Scrapy spider.
+2. Sends requests to the book listing pages.
+3. Extracts product information using Scrapy selectors.
+4. Follows pagination automatically.
+5. Cleans rating and availability fields.
+6. Collects structured book records.
+7. Exports the results into JSON format.
+
+**Extracted fields:**
+
+- Book name
+- Price
+- Rating
+- Availability
+- Product URL
+
+**Verified result:**
+
+- 1,000 book records collected.
+- 50 successful HTTP requests.
+- All extracted records exported into JSON.
+- Rating and availability values cleaned successfully.
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or compatible Python environment
+- pip package manager
+- Git
+- PostgreSQL
+- Google Chrome for Selenium
+- Compatible ChromeDriver setup, if required
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/senthilarun92/smart-product-scraper.git
+
 cd smart-product-scraper
 ```
 
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the Virtual Environment
+### Step 3: Activate the Environment
 
-For Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+**Linux / WSL:**
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 4: Install Dependencies
+
+**General Python environment:**
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Database Configuration
+**WSL Python 3.14 environment:**
 
-### 1. Create PostgreSQL Database
+```bash
+python -m pip install -r requirements_wsl.txt
+```
 
-Create a PostgreSQL database named:
+The WSL requirements file uses a compatible NumPy version for the tested Python 3.14 environment.
+
+## 8. PostgreSQL Configuration
+
+### Step 1: Create the Database
+
+Open PostgreSQL and execute:
 
 ```sql
 CREATE DATABASE web_scraper_db;
 ```
 
-### 2. Configure Environment Variables
+### Step 2: Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
@@ -131,44 +304,58 @@ DB_USER=postgres
 DB_PASSWORD=your_postgresql_password
 ```
 
-Replace `your_postgresql_password` with your own PostgreSQL password.
+Replace the example password with your actual PostgreSQL password.
+
+### Step 3: Create the Database Table
+
+Execute the SQL statements available in:
+
+```text
+database/schema.sql
+```
+
+The application uses these database settings to establish a PostgreSQL connection.
 
 **Security:** Never upload your `.env` file or database credentials to GitHub.
 
-### 3. Create Database Table
+## 9. Running the Application
 
-Run the SQL statements in `database/schema.sql` to create the required database table.
-
-## Running the Project
-
-Execute the following command from the project root directory:
+Navigate to the project root directory and execute:
 
 ```bash
 python main.py
 ```
 
-The application will automatically:
+The application displays a six-option menu.
 
-- Scrape book information.
-- Clean and process the extracted records.
-- Generate CSV and Excel files.
-- Connect to PostgreSQL.
-- Insert new records or update existing records.
-- Record execution details in the log file.
+Select the workflow you want to execute.
 
-## Output Files
+**Important:**
 
-After successful execution, the following files are generated:
+- PostgreSQL must be configured before running option 1.
+- Selenium requires a working Chrome browser setup.
+- Scrapy must be installed in the active Python environment before running option 5.
+
+## 10. Generated Output Files
+
+The application generates different output files based on the selected workflow.
 
 | File | Description |
 |---|---|
-| `exports/books_data.csv` | Scraped data in CSV format |
-| `exports/books_data.xlsx` | Scraped data in Excel format |
+| `exports/books_data.csv` | Cleaned book dataset |
+| `exports/books_data.xlsx` | Book dataset in Excel format |
+| `exports/api_posts.csv` | API records in CSV format |
+| `exports/api_posts.xlsx` | API records in Excel format |
+| `exports/selenium_books.csv` | Selenium extracted records in CSV |
+| `exports/selenium_books.xlsx` | Selenium extracted records in Excel |
+| `exports/scrapy_books.json` | Scrapy extracted records in JSON |
 | `logs/app.log` | Application execution logs |
 
-## Database Design
+These files are generated when their respective workflows are executed.
 
-The PostgreSQL database contains a `books` table with the following fields:
+## 11. Database Design
+
+The PostgreSQL database contains a `books` table.
 
 | Column | Description |
 |---|---|
@@ -179,16 +366,16 @@ The PostgreSQL database contains a `books` table with the following fields:
 | availability | Stock availability |
 | product_url | Unique product page URL |
 
-## UPSERT Strategy
+### UPSERT Strategy
 
-The project uses PostgreSQL UPSERT functionality with `ON CONFLICT`.
+The project uses PostgreSQL `ON CONFLICT` functionality.
 
 - If a product URL does not exist, a new record is inserted.
 - If a product URL already exists, the existing record is updated.
 - This prevents duplicate product URLs when the scraper runs repeatedly.
-- Database transactions use commit and rollback for safer operations.
+- Database operations use transaction handling.
 
-## Logging and Error Handling
+## 12. Logging and Error Handling
 
 The project uses Python's built-in logging module.
 
@@ -200,32 +387,64 @@ logs/app.log
 
 The logs record:
 
-- Project execution started.
-- Scraping completion.
-- Data cleaning completion.
-- Database connection status.
-- Database UPSERT completion.
-- Execution failures and error details.
+- Workflow execution start and completion.
+- Scraping and processing information.
+- Database workflow information.
 - Database connection closure.
+- Execution failures and error details.
 
-## Data Source
+This supports monitoring, debugging, and troubleshooting.
 
-Practice website: https://books.toscrape.com/
+## 13. Testing and Verified Results
 
-This project uses Books to Scrape, a website created specifically for practicing web scraping.
+The following workflows were successfully executed during development.
 
-## Future Improvements
+| Component | Verified Result |
+|---|---|
+| Requests + BeautifulSoup | 1,000 books scraped |
+| Pandas Data Cleaning | 1,000 clean book records |
+| PostgreSQL | 1,000 records inserted using UPSERT |
+| REST API | 100 records retrieved and exported |
+| Selenium | 1,000 books scraped |
+| NumPy | Price statistics calculated for 1,000 books |
+| Scrapy | 1,000 JSON records exported |
 
-- Implement API-based data collection.
-- Add Selenium-based scraping for JavaScript-rendered websites.
-- Add automated scheduling for periodic scraping.
-- Implement retry mechanisms for failed HTTP requests.
-- Add data visualization and analytics dashboards.
+## 14. Data Sources
 
-## Author
+**Books to Scrape**
+
+https://books.toscrape.com/
+
+A practice website designed for learning and testing web scraping techniques.
+
+**JSONPlaceholder**
+
+https://jsonplaceholder.typicode.com/posts
+
+A free fake REST API used for testing and development.
+
+## 15. Future Enhancements
+
+- Implement automated scheduling for periodic scraping.
+- Integrate additional REST APIs.
+- Develop a data visualization dashboard.
+- Add automated unit and integration testing.
+- Implement configurable scraping pipelines.
+- Introduce database reporting and analytics.
+- Expand the project with additional data sources.
+
+## 16. Author
 
 **M. Senthil Arun**
 
-GitHub: https://github.com/senthilarun92
+Computer Science Engineering
 
-Project Repository: https://github.com/senthilarun92/smart-product-scraper
+**GitHub:**
+https://github.com/senthilarun92
+
+**Project:**
+https://github.com/senthilarun92/smart-product-scraper
+
+---
+
+*Built as a practical Python Web Scraping and Data Processing project.*
